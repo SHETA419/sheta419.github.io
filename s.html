@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Making Academy</title>
+<style>
+:root {
+  --bg:#090d19;
+  --panel:#141d32;
+  --panel2:#1b2943;
+  --text:#f3f6ff;
+  --muted:#aab7d0;
+  --cyan:#37d9ff;
+  --purple:#a78bfa;
+  --green:#58e6a5;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:35px 20px;
+  text-align:center;
+  background:linear-gradient(120deg,#172d55,#33205e,#102f45);
+}
+header h1 {font-size:clamp(30px,5vw,52px);margin:0 0 10px}
+header p {color:#d7e5ff;font-size:17px}
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:12px;
+  background:#10182a;
+  border-bottom:1px solid #293957;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  padding:10px 13px;
+  border-radius:9px;
+  background:#202d47;
+  font-size:14px;
+}
+nav a:hover {background:#31517b}
+main {max-width:1150px;margin:auto;padding:20px}
+section {margin:35px 0;scroll-margin-top:85px}
+h2 {color:var(--cyan);font-size:27px}
+h3 {color:var(--purple)}
+p,li {line-height:1.65;color:#d5def0}
+.card {
+  background:var(--panel);
+  border:1px solid #293957;
+  border-radius:15px;
+  padding:20px;
+  margin:15px 0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:17px;
+}
+img.real {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:12px;
+  border:1px solid #52627e;
+  background:#202d47;
+}
+.caption {font-size:12px;color:var(--muted)}
+button,.download {
+  background:linear-gradient(100deg,#167eb8,#6846c7);
+  border:0;
+  color:white;
+  padding:11px 16px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  text-decoration:none;
+  display:inline-block;
+  margin:5px 3px;
+}
+button:hover,.download:hover {filter:brightness(1.2)}
+.block {
+  display:inline-block;
+  padding:9px 13px;
+  border-radius:8px;
+  margin:4px 2px;
+  color:#10131b;
+  font-weight:bold;
+}
+.event {background:#ffbf3f}
+.motion {background:#4c9cff}
+.looks {background:#a878e8}
+.control {background:#ffab45}
+.sensing {background:#55c9d5}
+.sound {background:#d879bd}
+.operator {background:#6bd18a}
+.explain {
+  background:#10182a;
+  padding:12px;
+  border-left:4px solid var(--cyan);
+  border-radius:7px;
+  margin-top:10px;
+}
+.project-code {
+  white-space:pre-wrap;
+  background:#080d17;
+  color:#a9f4d1;
+  border:1px solid #34445f;
+  padding:14px;
+  border-radius:9px;
+  font-family:Consolas,monospace;
+  font-size:14px;
+  overflow-x:auto;
+}
+.small {font-size:13px;color:var(--muted)}
+.quiz-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#253552;
+  margin:9px 0;
+  padding:13px;
+  border:1px solid #405575;
+}
+.quiz-option:disabled {cursor:default;opacity:1}
+.correct {background:#176344!important}
+.wrong {background:#873b48!important}
+#feedback {min-height:30px;font-weight:bold}
+footer {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  background:#10182a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 GAME MAKING ACADEMY</h1>
+  <p>Learn Scratch and PictoBlox. Understand every block. Build your own games!</p>
+  <p>Beginner lessons • Advanced projects • Real pictures • Downloads</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#scratch">Scratch</a>
+  <a href="#pictoblox">PictoBlox</a>
+  <a href="#blocks">Code Blocks</a>
+  <a href="#projects">Projects</a>
+  <a href="#downloads">Downloads</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<section id="home">
+  <h2>Welcome to Game Making Academy</h2>
+  <div class="card">
+    <h3>What will you learn?</h3>
+    <ul>
+      <li>How to use Scratch and PictoBlox.</li>
+      <li>How sprites and stages work.</li>
+      <li>How to make games using coding blocks.</li>
+      <li>How to understand what every block does.</li>
+      <li>How to create beginner and advanced projects.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="scratch">
+  <h2>🟠 Lesson 1: Scratch</h2>
+  <div class="card">
+    <h3>What is Scratch?</h3>
+    <p>Scratch is a free visual programming platform. You create games, animations and stories by connecting colorful coding blocks.</p>
+    <a class="download" href="https://scratch.mit.edu/projects/editor/" target="_blank">Open Scratch Editor ↗</a>
+    <a class="download" href="https://scratch.mit.edu/" target="_blank">Scratch Website ↗</a>
+  </div>
+
+  <div class="card">
+    <h3>Real Scratch editor picture</h3>
+    <img class="real"
+      src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Scratch_3.0_editor.png"
+      alt="Scratch 3.0 editor screenshot"
+      onerror="this.onerror=null;this.src='https://prod.superblogcdn.com/site_cuid_clvc4016q001j13bhaleswmt1/images/756197c1-c09d-4880-bdc8-b46c7a161a8e-1781277595200-compressed.webp'">
+    <p class="caption">Real Scratch editor screenshot. The picture may take a moment to load.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Blocks Palette</h3>
+      <p>The area containing the colorful coding blocks. Choose a category to find different instructions.</p>
+    </div>
+    <div class="card">
+      <h3>2. Code Area</h3>
+      <p>This is where you drag blocks and connect them to create scripts.</p>
+    </div>
+    <div class="card">
+      <h3>3. Stage</h3>
+      <p>The place where your game happens. It displays your characters and backgrounds.</p>
+    </div>
+    <div class="card">
+      <h3>4. Sprite List</h3>
+      <p>Shows the characters and objects in your project. You can select a sprite to program it.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How to make your first Scratch project</h3>
+    <ol>
+      <li>Open the Scratch editor.</li>
+      <li>Choose a sprite, such as the cat.</li>
+      <li>Click the Events category.</li>
+      <li>Drag the green-flag event block into the Code Area.</li>
+      <li>Choose Motion and connect a move block underneath.</li>
+      <li>Click the green flag to test your project.</li>
+    </ol>
+    <div class="explain">
+      <span class="block event">when green flag clicked</span>
+      <br>
+      <span class="block motion">move 10 steps</span>
+      <p>This script tells the sprite to move 10 steps when you press the green flag.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pictoblox">
+  <h2>🟣 Lesson 2: PictoBlox</h2>
+  <div class="card">
+    <h3>What is PictoBlox?</h3>
+    <p>PictoBlox is a visual coding platform that lets you create games, animations, and projects involving technologies such as AI and robotics.</p>
+    <a class="download" href="https://pictoblox.ai/" target="_blank">Open PictoBlox Website ↗</a>
+  </div>
+
+  <div class="card">
+    <h3>Real PictoBlox pictures</h3>
+    <div class="grid">
+      <div>
+        <img class="real"
+          src="https://gdm-catalog-fmapi-prod.imgix.net/ProductScreenshot/04db0eaf-18ff-4bf4-8252-e7b1c814389b.png?auto=format&fit=fill&h=600&w=800"
+          alt="PictoBlox coding workspace">
+        <p class="caption">PictoBlox workspace showing colorful code blocks.</p>
+      </div>
+      <div>
+        <img class="real"
+          src="https://junioriot.nl/app/uploads/2025/01/pictoblox-2-maze.png"
+          alt="PictoBlox maze game screenshot">
+        <p class="caption">PictoBlox maze project example.</p>
+      </div>
+      <div>
+        <img class="real"
+          src="https://media2.dev.to/dynamic/image/width%3D800%2Cheight%3D%2Cfit%3Dscale-down%2Cgravity%3Dauto%2Cformat%3Dauto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com/uploads/articles/20xceub81s9nijv3svfj.png"
+          alt="PictoBlox chatbot project">
+        <p class="caption">A PictoBlox chatbot example.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How to make a PictoBlox game</h3>
+    <ol>
+      <li>Open PictoBlox.</li>
+      <li>Create a new project.</li>
+      <li>Select a sprite.</li>
+      <li>Choose an event block.</li>
+      <li>Connect motion and control blocks.</li>
+      <li>Press the green flag to test the game.</li>
+    </ol>
+    <div class="explain">
+      <span class="block event">when green flag clicked</span>
+      <br>
+      <span class="block control">forever</span>
+      <br>
+      <span class="block motion">move 10 steps</span>
+      <br>
+      <span class="block control">if on edge, bounce</span>
+      <p>This makes the sprite keep moving and bounce when it reaches the edge.</p>
+    </div>
+  </div>
+</section>
+
+<section id="blocks">
+  <h2>🧩 Lesson 3: Understand the Code Blocks</h2>
+  <p>These are some of the most useful blocks in Scratch and PictoBlox.</p>
+
+  <div class="card">
+    <h3>Events blocks — Yellow</h3>
+    <div class="block event">when green flag clicked</div>
+    <p>Starts a script when the green flag is pressed.</p>
+    <div class="block event">when space key pressed</div>
+    <p>Runs the script when the player presses the space key.</p>
+    <div class="block event">when this sprite clicked</div>
+    <p>Runs the script when someone clicks the sprite.</p>
+  </div>
+
+  <div class="card">
+    <h3>Motion blocks — Blue</h3>
+    <div class="block motion">move 10 steps</div>
+    <p>Moves the sprite forward in the direction it is facing.</p>
+    <div class="block motion">turn 15 degrees</div>
+    <p>Rotates the sprite.</p>
+    <div class="block motion">change x by 10</div>
+    <p>Moves the sprite horizontally to the right. A negative number moves it left.</p>
+    <div class="block motion">change y by 10</div>
+    <p>Moves the sprite up. A negative number moves it down.</p>
+  </div>
+
+  <div class="card">
+    <h3>Looks blocks — Purple</h3>
+    <div class="block looks">say Hello! for 2 seconds</div>
+    <p>Shows a speech bubble above the sprite.</p>
+    <div class="block looks">change size by 10</div>
+    <p>Makes the sprite bigger. Use a negative number to make it smaller.</p>
+    <div class="block looks">switch costume to costume2</div>
+    <p>Changes the sprite's appearance.</p>
+  </div>
+
+  <div class="card">
+    <h3>Control blocks — Orange</h3>
+    <div class="block control">forever</div>
+    <p>Repeats the blocks inside it continuously.</p>
+    <div class="block control">repeat 10</div>
+    <p>Repeats the blocks inside it 10 times.</p>
+    <div class="block control">if then</div>
+    <p>Runs the blocks inside only when a condition is true.</p>
+    <div class="block control">wait 1 seconds</div>
+    <p>Pauses the script for one second.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sensing blocks — Light Blue</h3>
+    <div class="block sensing">touching mouse-pointer?</div>
+    <p>Checks whether a sprite is touching the mouse pointer.</p>
+    <div class="block sensing">key space pressed?</div>
+    <p>Checks whether the space key is pressed.</p>
+  </div>
+
+  <div class="card">
+    <h3>Operators — Green</h3>
+    <div class="block operator">1 + 2</div>
+    <p>Adds two numbers.</p>
+    <div class="block operator">1 = 1</div>
+    <p>Checks whether two values are equal.</p>
+    <div class="block operator">pick random 1 to 10</div>
+    <p>Chooses a random number between 1 and 10.</p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>🚀 Lesson 4: Game Projects to Follow</h2>
+  <p>Follow these project plans inside Scratch or PictoBlox. The block scripts below explain the order of the blocks to connect.</p>
+
+  <div class="card">
+    <h3>Project 1: Moving Character</h3>
+    <p><b>Level:</b> Beginner</p>
+    <p>Make a character move using the arrow keys.</p>
+    <div class="project-code">WHEN GREEN FLAG CLICKED
+FOREVER
+  IF RIGHT ARROW KEY PRESSED
+    CHANGE X BY 5
+  IF LEFT ARROW KEY PRESSED
+    CHANGE X BY -5
+  IF UP ARROW KEY PRESSED
+    CHANGE Y BY 5
+  IF DOWN ARROW KEY PRESSED
+    CHANGE Y BY -5</div>
+    <p><b>Explanation:</b> The forever loop constantly checks which arrow key is being pressed. The X value controls left and right, and the Y value controls up and down.</p>
+  </div>
+
+  <div class="card">
+    <h3>Project 2: Catch the Falling Objects</h3>
+    <p><b>Level:</b> Beginner</p>
+    <p>Move a basket to catch objects falling from the sky.</p>
+    <div class="project-code">PLAYER SPRITE:
+WHEN GREEN FLAG CLICKED
+FOREVER
+  IF RIGHT ARROW PRESSED
+    CHANGE X BY 8
+  IF LEFT ARROW PRESSED
+    CHANGE X BY -8
+
+OBJECT SPRITE:
+WHEN GREEN FLAG CLICKED
+FOREVER
+  GO TO RANDOM POSITION
+  SET Y TO 170
+  REPEAT UNTIL TOUCHING PLAYER
+    CHANGE Y BY -5
+  CHANGE SCORE BY 1</div>
+    <p><b>Explanation:</b> The player moves left and right. The object falls down. When it touches the player, the score increases. Add a variable named Score first.</p>
+  </div>
+
+  <div class="card">
+    <h3>Project 3: Click the Target</h3>
+    <p><b>Level:</b> Beginner</p>
+    <p>Click a target as many times as possible.</p>
+    <div class="project-code">WHEN GREEN FLAG CLICKED
+SET SCORE TO 0
+GO TO RANDOM POSITION
+
+WHEN THIS SPRITE CLICKED
+CHANGE SCORE BY 1
+GO TO RANDOM POSITION</div>
+    <p><b>Explanation:</b> Every time the target is clicked, the score increases by one and the target moves to a new random position.</p>
+  </div>
+
+  <div class="card">
+    <h3>Project 4: Maze Game</h3>
+    <p><b>Level:</b> Intermediate</p>
+    <p>Move through a maze without touching the walls.</p>
+    <div class="project-code">WHEN GREEN FLAG CLICKED
+GO TO START POSITION
+FOREVER
+  IF RIGHT ARROW PRESSED
+    CHANGE X BY 4
+  IF LEFT ARROW PRESSED
+    CHANGE X BY -4
+  IF UP ARROW PRESSED
+    CHANGE Y BY 4
+  IF DOWN ARROW PRESSED
+    CHANGE Y BY -4
+  IF TOUCHING WALL COLOR
+    GO TO START POSITION
+  IF TOUCHING FINISH
+    SAY "YOU WIN!"</div>
+    <p><b>Explanation:</b> The game checks whether the character touches the wall or finish. If it touches a wall, it returns to the starting point.</p>
+  </div>
+
+  <div class="card">
+    <h3>Project 5: Space Collector</h3>
+    <p><b>Level:</b> Intermediate</p>
+    <p>Move a spaceship and collect stars.</p>
+    <div class="project-code">SPACESHIP:
+WHEN GREEN FLAG CLICKED
+FOREVER
+  IF RIGHT ARROW PRESSED
+    CHANGE X BY 5
+  IF LEFT ARROW PRESSED
+    CHANGE X BY -5
+
+STAR:
+WHEN GREEN FLAG CLICKED
+GO TO RANDOM POSITION
+FOREVER
+  IF TOUCHING SPACESHIP
+    CHANGE SCORE BY 1
+    GO TO RANDOM POSITION</div>
+    <p><b>Explanation:</b> The spaceship moves horizontally. When it touches a star, the score increases and the star moves somewhere else.</p>
+  </div>
+
+  <div class="card">
+    <h3>Project 6: Advanced Endless Runner</h3>
+    <p><b>Level:</b> Advanced</p>
+    <p>Create a running game with obstacles and a score.</p>
+    <div class="project-code">PLAYER:
+WHEN GREEN FLAG CLICKED
+SET SCORE TO 0
+FOREVER
+  IF SPACE KEY PRESSED
+    CHANGE Y BY 10
+  IF TOUCHING OBSTACLE
+    STOP ALL
+
+OBSTACLE:
+WHEN GREEN FLAG CLICKED
+FOREVER
+  GO TO X: 240 Y: -100
+  REPEAT UNTIL X POSITION < -240
+    CHANGE X BY -6
+    CHANGE SCORE BY 1
+  WAIT 1 SECONDS</div>
+    <p><b>Explanation:</b> The obstacle moves across the screen. The player needs to avoid it. This is a learning plan: add a proper jump-and-land system and a score timer to make the game more complete.</p>
+  </div>
+</section>
+
+<section id="downloads">
+  <h2>📦 Lesson 5: Download Sprites and Stages</h2>
+  <p>These are original simple game assets created by this website. Download them and import them into Scratch or PictoBlox.</p>
+  <div class="grid" id="assetGrid"></div>
+  <div class="card">
+    <h3>How to import your downloads</h3>
+    <ol>
+      <li>Download a sprite or stage image.</li>
+      <li>Open your Scratch or PictoBlox project.</li>
+      <li>Find the option to upload a sprite or backdrop.</li>
+      <li>Select the downloaded image.</li>
+      <li>Use it in your game!</li>
+    </ol>
+    <p class="small">The downloads are SVG images. If your version of the program does not accept an SVG backdrop, convert the backdrop to PNG first.</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>🧠 Lesson 6: Coding Quiz</h2>
+  <div class="card">
+    <p id="questionNumber">Question 1</p>
+    <h3 id="question">Loading question...</h3>
+    <div id="answers"></div>
+    <p id="feedback"></p>
+    <p id="scoreText">Score: 0</p>
+    <button id="restart" onclick="startQuiz()">Restart Quiz</button>
+  </div>
+</section>
+
+<section>
+  <h2>🌐 Useful Websites</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Scratch</h3>
+      <p>Create games and animations using blocks.</p>
+      <a class="download" href="https://scratch.mit.edu/" target="_blank">Visit Scratch ↗</a>
+    </div>
+    <div class="card">
+      <h3>PictoBlox</h3>
+      <p>Learn coding and explore creative technology projects.</p>
+      <a class="download" href="https://pictoblox.ai/" target="_blank">Visit PictoBlox ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>🎮 GAME MAKING ACADEMY</h3>
+  <p>Learn it. Code it. Play it. Create it.</p>
+  <p>Educational project for learning Scratch and PictoBlox.</p>
+  <p class="small">Interface screenshots belong to their respective sources. Scratch and PictoBlox are separate platforms.</p>
+</footer>
+
+<script>
+// DOWNLOADABLE ORIGINAL GAME ASSETS
+const assets = [
+  {
+    name:"Player Sprite",
+    file:"player-sprite.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+    <circle cx="90" cy="48" r="28" fill="#ffd166"/>
+    <rect x="57" y="80" width="66" height="65" rx="18" fill="#39b8ff"/>
+    <path d="M60 140 L42 170 M120 140 L138 170" stroke="#f4f4f4" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="80" cy="45" r="4"/><circle cx="101" cy="45" r="4"/>
+    <path d="M79 59 Q90 70 102 59" stroke="#222" fill="none" stroke-width="4"/>
+    </svg>`
+  },
+  {
+    name:"Coin",
+    file:"coin.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150">
+    <circle cx="75" cy="75" r="62" fill="#f5b82e" stroke="#fff0a0" stroke-width="9"/>
+    <circle cx="75" cy="75" r="43" fill="none" stroke="#d58b16" stroke-width="5"/>
+    <text x="75" y="94" font-size="55" text-anchor="middle" fill="#fff5bd">$</text>
+    </svg>`
+  },
+  {
+    name:"Space Ship",
+    file:"spaceship.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+    <path d="M90 12 Q145 80 125 140 L90 120 L55 140 Q35 80 90 12Z" fill="#67d9ff" stroke="#fff" stroke-width="5"/>
+    <circle cx="90" cy="78" r="18" fill="#263c75"/>
+    <path d="M65 125 L45 165 L90 145 L135 165 L115 125" fill="#ff9d45"/>
+    </svg>`
+  },
+  {
+    name:"Star",
+    file:"star.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+    <path d="M80 8 L98 59 L153 60 L109 94 L125 148 L80 116 L35 148 L51 94 L7 60 L62 59Z" fill="#ffe15c" stroke="#f6a900" stroke-width="6"/>
+    </svg>`
+  },
+  {
+    name:"Green Stage",
+    file:"green-stage.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
+    <rect width="480" height="360" fill="#8bdcff"/>
+    <circle cx="390" cy="65" r="38" fill="#ffe56b"/>
+    <path d="M0 250 Q120 160 240 250 T480 240 V360 H0Z" fill="#57bd70"/>
+    <path d="M0 300 Q130 230 250 300 T480 280 V360 H0Z" fill="#318c58"/>
+    </svg>`
+  },
+  {
+    name:"Space Stage",
+    file:"space-stage.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
+    <rect width="480" height="360" fill="#11133c"/>
+    <circle cx="80" cy="70" r="3" fill="white"/><circle cx="200" cy="120" r="4" fill="white"/>
+    <circle cx="370" cy="55" r="3" fill="white"/><circle cx="420" cy="200" r="5" fill="white"/>
+    <circle cx="240" cy="190" r="75" fill="#8a68e8"/>
+    <path d="M170 170 Q240 110 310 175 Q250 235 170 170Z" fill="#b49bff"/>
+    </svg>`
+  },
+  {
+    name:"Desert Stage",
+    file:"desert-stage.svg",
+    svg:`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360">
+    <rect width="480" height="360" fill="#8edaff"/>
+    <circle cx="390" cy="65" r="40" fill="#ffdc64"/>
+    <path d="M0 240 Q110 160 240 245 T480 220 V360 H0Z" fill="#eab45f"/>
+    <path d="M0 290 Q140 220 260 295 T480 270 V360 H0Z" fill="#cf8745"/>
+    <path d="M70 260 L90 140 L110 260Z" fill="#328c55"/>
+    </svg>`
+  }
+];
+
+const assetGrid = document.getElementById("assetGrid");
+
+assets.forEach(asset => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const image = document.createElement("img");
+  image.className = "real";
+  image.alt = asset.name;
+  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(asset.svg);
+  const title = document.createElement("h3");
+  title.textContent = asset.name;
+  const button = document.createElement("button");
+  button.textContent = "Download " + asset.name;
+  button.onclick = () => {
+    const blob = new Blob([asset.svg], {type:"image/svg+xml"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = asset.file;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+  card.append(image,title,button);
+  assetGrid.appendChild(card);
+});
+
+// AUTOMATIC QUIZ
+const questions = [
+  {q:"What is Scratch mainly used for?",a:["Making games and animations","Sending emails","Watching movies"],c:0},
+  {q:"What is a sprite?",a:["A character or object","A coding mistake","A computer screen"],c:0},
+  {q:"Where does the game happen?",a:["The Stage","The keyboard","The browser address bar"],c:0},
+  {q:"Which block starts a script with the green flag?",a:["when green flag clicked","move 10 steps","say Hello"],c:0},
+  {q:"What does the forever block do?",a:["Repeats instructions continuously","Deletes the game","Stops the computer"],c:0},
+  {q:"Which category contains movement blocks?",a:["Motion","Sound","Looks"],c:0},
+  {q:"What does change x by 10 do?",a:["Moves right","Moves up","Plays sound"],c:0},
+  {q:"What does the say block do?",a:["Displays a speech bubble","Moves a sprite","Changes the stage"],c:0},
+  {q:"What is PictoBlox?",a:["A visual coding platform","A web browser","A photo editor"],c:0},
+  {q:"What does a variable do?",a:["Stores information such as a score","Changes the screen brightness","Opens a website"],c:0},
+  {q:"What does repeat 10 do?",a:["Repeats instructions 10 times","Moves 10 sprites","Waits 10 minutes"],c:0},
+  {q:"Which block checks if something is true?",a:["if then","move 10 steps","say Hello"],c:0},
+  {q:"What is a backdrop?",a:["The background of the Stage","A sound effect","A sprite costume"],c:0},
+  {q:"What does touching sprite check?",a:["Whether two sprites touch","Whether the game is saved","Whether music is playing"],c:0},
+  {q:"What is the best way to learn coding?",a:["Build projects and test them","Never try anything","Only read the title"],c:0}
+];
+
+let current = 0;
+let score = 0;
+let locked = false;
+
+function startQuiz() {
+  current = 0;
+  score = 0;
+  locked = false;
+  document.getElementById("restart").style.display = "none";
+  showQuestion();
+}
+
+function showQuestion() {
+  locked = false;
+  const q = questions[current];
+  document.getElementById("questionNumber").textContent =
+    "Question " + (current+1) + " of " + questions.length;
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("scoreText").textContent = "Score: " + score;
+  document.getElementById("feedback").textContent = "";
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  q.a.forEach((answer,index) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = answer;
+    button.onclick = () => chooseAnswer(index,button);
+    answers.appendChild(button);
+  });
+}
+
+function chooseAnswer(index,selectedButton) {
+  if (locked) return;
+  locked = true;
+  const q = questions[current];
+  const buttons = document.querySelectorAll(".quiz-option");
+
+  buttons.forEach((button,i) => {
+    button.disabled = true;
+    if (i === q.c) button.classList.add("correct");
+  });
+
+  if (index === q.c) {
+    score++;
+    document.getElementById("feedback").textContent = "✓ Correct! Great job!";
+  } else {
+    selectedButton.classList.add("wrong");
+    document.getElementById("feedback").textContent =
+      "Not quite! The correct answer is: " + q.a[q.c];
+  }
+
+  document.getElementById("scoreText").textContent = "Score: " + score;
+
+  setTimeout(() => {
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      finishQuiz();
+    }
+  }, 1300);
+}
+
+function finishQuiz() {
+  document.getElementById("questionNumber").textContent = "Quiz completed!";
+  document.getElementById("question").textContent =
+    "You scored " + score + " out of " + questions.length + "!";
+  document.getElementById("answers").innerHTML = "";
+  document.getElementById("feedback").textContent =
+    score >= 12 ? "🏆 Excellent work! You are becoming a coding expert!" :
+    score >= 8 ? "👏 Good job! Keep practicing!" :
+    "💡 Keep learning and try again!";
+  document.getElementById("scoreText").textContent = "Final score: " + score;
+  document.getElementById("restart").style.display = "inline-block";
+}
+
+startQuiz();
+</script>
+
+</body>
+</html>
